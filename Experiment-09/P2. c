@@ -1,0 +1,30 @@
+/*
+  Name: Khush
+ Roll No: IT112
+ Recursive Sum of Digits(exam) 
+ */
+
+#include <stdio.h>
+
+int dsum(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    int d = n % 10;
+    return d + dsum(n / 10);
+}
+
+int main() {
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n < 0) {
+        n = -n;
+    }
+
+    printf("Sum of digits = %d\n", dsum(n));
+
+    return 0;
+}
