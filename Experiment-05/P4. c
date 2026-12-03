@@ -1,0 +1,43 @@
+//Program 4: Min & Max and Swap Position
+
+#include <stdio.h>
+
+int main() {
+    int n, i, temp;
+    int a[100];
+    int min_idx = 0, max_idx = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter element %d: ", i + 1);
+        scanf("%d", &a[i]);
+    }
+
+    // Track indices of minimum and maximum elements
+    for (i = 1; i < n; i++) {
+        if (a[i] < a[min_idx]) {
+            min_idx = i;
+        }
+        if (a[i] > a[max_idx]) {
+            max_idx = i;
+        }
+    }
+
+    printf("Minimum = %d (at index %d)\n", a[min_idx], min_idx);
+    printf("Maximum = %d (at index %d)\n", a[max_idx], max_idx);
+
+    // Swap values at min_idx and max_idx
+    temp = a[min_idx];
+    a[min_idx] = a[max_idx];
+    a[max_idx] = temp;
+
+    printf("Array after swapping min and max positions: ");
+    for (i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
