@@ -1,0 +1,42 @@
+// Symmetric Matrix Check Using Pointers
+//Khush patel 
+ 
+
+#include <stdio.h>
+
+int main() {
+    int n, i, j, is_sym = 1;
+    int mat[50][50];
+    int *ptr = &mat[0][0];
+
+    printf("Enter order n of square matrix (max 50): ");
+    scanf("%d", &n);
+
+    printf("Enter %d x %d matrix elements:\n", n, n);
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            scanf("%d", (ptr + i * 50 + j));
+        }
+    }
+
+    // Compare mat[i][j] with its transpose mat[j][i]
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            if (*(ptr + i * 50 + j) != *(ptr + j * 50 + i)) {
+                is_sym = 0;
+                break;
+            }
+        }
+        if (!is_sym) {
+            break;
+        }
+    }
+
+    if (is_sym) {
+        printf("The given matrix is Symmetric.\n");
+    } else {
+        printf("The given matrix is Not Symmetric.\n");
+    }
+
+    return 0;
+}
