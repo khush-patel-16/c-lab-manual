@@ -1,0 +1,9 @@
+#include <stdio.h>
+//learning escape sequences
+//112
+int main() {
+    printf("Line 1\nLine 2\n");
+    printf("Col1\tCol2\tCol3\n");
+    printf("10\t20\t30\n");
+    return 0;
+}
