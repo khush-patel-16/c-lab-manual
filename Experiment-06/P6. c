@@ -1,0 +1,38 @@
+/*
+  Roll No: IT112
+  Sorting Strings
+ */
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    int n, i, j;
+    char s[50][100], temp[100];
+
+    printf("Enter number of strings: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter string %d: ", i + 1);
+        scanf("%s", s[i]);
+    }
+
+    // Compare adjacent strings lexicographically and swap if out of order
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - 1 - i; j++) {
+            if (strcmp(s[j], s[j + 1]) > 0) {
+                strcpy(temp, s[j]);
+                strcpy(s[j], s[j + 1]);
+                strcpy(s[j + 1], temp);
+            }
+        }
+    }
+
+    printf("\nStrings in sorted order:\n");
+    for (i = 0; i < n; i++) {
+        printf("%s\n", s[i]);
+    }
+
+    return 0;
+}
