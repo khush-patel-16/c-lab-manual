@@ -1,0 +1,37 @@
+
+ //Name: Khush
+  //Roll No: IT112
+//Function Returning Pointer 
+
+#include <stdio.h>
+
+int* findMax(int *arr, int n) {
+    int *max_ptr = arr;
+    int i;
+
+    for (i = 1; i < n; i++) {
+        if (*(arr + i) > *max_ptr) {
+            max_ptr = arr + i;
+        }
+    }
+
+    return max_ptr;
+}
+
+int main() {
+    int n, i, a[100];
+    int *max_addr;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter element %d: ", i + 1);
+        scanf("%d", (a + i));
+    }
+
+    max_addr = findMax(a, n);
+    printf("Maximum number = %d\n", *max_addr);
+
+    return 0;
+}
