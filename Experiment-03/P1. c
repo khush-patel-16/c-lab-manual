@@ -1,0 +1,24 @@
+/*
+ * Name: Khush
+ * Roll No: IT112
+ * Experiment 3 - Program 1: Odd or Even
+ */
+
+#include <stdio.h>
+
+int main() {
+    int num;
+
+    // Taking input from user
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    // Checking remainder when divided by 2
+    if (num % 2 == 0) {
+        printf("No is even\n");
+    } else {
+        printf("No is odd\n");
+    }
+
+    return 0;
+}
