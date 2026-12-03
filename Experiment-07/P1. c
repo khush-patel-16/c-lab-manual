@@ -1,0 +1,17 @@
+// Printline Function
+//Using user defined function
+ //Roll:IT 112
+#include <stdio.h>
+
+void Printline(void) {
+    int i;
+    for (i = 0; i < 81; i++) {
+        printf("=");
+    }
+    printf("\n");
+}
+
+int main() {
+    Printline();
+    return 0;
+}
