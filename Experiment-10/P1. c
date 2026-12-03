@@ -1,0 +1,28 @@
+//Using union 
+#include <stdio.h>
+
+union Book {
+    char isbn[25];
+    char title[100];
+    float price;
+};
+
+int main() {
+    union Book b;
+
+    // A union shares memory, so read and print each member one at a time
+    printf("Enter ISBN no: ");
+    scanf("%24s", b.isbn);
+    printf("ISBN No: %s\n\n", b.isbn);
+
+    while (getchar() != '\n'); // Clear input buffer
+    printf("Enter Title: ");
+    fgets(b.title, sizeof(b.title), stdin);
+    printf("Title: %s\n", b.title);
+
+    printf("Enter Price: ");
+    scanf("%f", &b.price);
+    printf("Price: %.2f\n", b.price);
+
+    return 0;
+}
