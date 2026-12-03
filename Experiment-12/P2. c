@@ -1,0 +1,54 @@
+/*
+  Name: Khush
+  Roll No: 112 
+ */
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    int n, i, num, count = 0;
+    long long sum = 0;
+    double avg;
+
+    printf("How many integers do you want to write? ");
+    scanf("%d", &n);
+
+    // Write integers to file
+    fp = fopen("numbers.txt", "w");
+    if (fp == NULL) {
+        printf("Error opening file for writing.\n");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("Enter integer %d: ", i + 1);
+        scanf("%d", &num);
+        fprintf(fp, "%d ", num);
+    }
+    fclose(fp);
+
+    // Read integers back from file and calculate sum
+    fp = fopen("numbers.txt", "r");
+    if (fp == NULL) {
+        printf("Error opening file for reading.\n");
+        return 1;
+    }
+
+    while (fscanf(fp, "%d", &num) == 1) {
+        sum += num;
+        count++;
+    }
+    fclose(fp);
+
+    if (count > 0) {
+        avg = (double)sum / count;
+        printf("\nTotal numbers read: %d\n", count);
+        printf("Sum = %lld\n", sum);
+        printf("Average = %.2f\n", avg);
+    } else {
+        printf("\nNo integers found in file.\n");
+    }
+
+    return 0;
+}
