@@ -1,0 +1,56 @@
+ // Age Criteria with Union
+//Name:Khush Patel 
+//roll:112
+
+
+#include <stdio.h>
+
+union AgeInfo {
+    char dob[15]; // dd-mm-yyyy for child (age <= 18)
+    int years;    // age in years for adult (19 to 60)
+};
+
+struct Person {
+    char name[50];
+    int birth_year;
+    int age;
+    union AgeInfo info;
+};
+
+int main() {
+    struct Person p[10];
+    int current_year = 2026;
+    int i;
+
+    for (i = 0; i < 10; i++) {
+        printf("\n--- Person %d ---\n", i + 1);
+        printf("Enter Name: ");
+        scanf("%49s", p[i].name);
+
+        printf("Enter Birth Year (yyyy): ");
+        scanf("%d", &p[i].birth_year);
+
+        p[i].age = current_year - p[i].birth_year;
+
+        if (p[i].age <= 18) {
+            printf("Enter Birth Date (dd-mm-yyyy): ");
+            scanf("%14s", p[i].info.dob);
+        } else if (p[i].age <= 60) {
+            p[i].info.years = p[i].age;
+        }
+    }
+
+    printf("\n--- Persons Summary ---\n");
+    for (i = 0; i < 10; i++) {
+        printf("Name: %s | ", p[i].name);
+        if (p[i].age <= 18) {
+            printf("Child (DOB: %s)\n", p[i].info.dob);
+        } else if (p[i].age <= 60) {
+            printf("Adult (Age: %d years)\n", p[i].info.years);
+        } else {
+            printf("old person\n");
+        }
+    }
+
+    return 0;
+}
