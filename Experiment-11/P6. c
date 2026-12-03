@@ -1,0 +1,41 @@
+//Batch:F2
+//name:Khush patel 
+//Roll no:112
+
+#include <stdio.h>
+
+struct Student {
+    char name[50];
+    int id;
+    float percentage;
+};
+
+int main() {
+    struct Student s[100];
+    struct Student *ptr = s;
+    int n, i, top_idx = 0;
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("\nEnter details for Student %d:\n", i + 1);
+        printf("Name: ");
+        scanf("%49s", (ptr + i)->name);
+        printf("ID: ");
+        scanf("%d", &(ptr + i)->id);
+        printf("Percentage: ");
+        scanf("%f", &(ptr + i)->percentage);
+
+        if ((ptr + i)->percentage > (ptr + top_idx)->percentage) {
+            top_idx = i;
+        }
+    }
+
+    printf("\n--- Student With Highest Percentage ---\n");
+    printf("Name      : %s\n", (ptr + top_idx)->name);
+    printf("ID        : %d\n", (ptr + top_idx)->id);
+    printf("Percentage: %.2f%%\n", (ptr + top_idx)->percentage);
+
+    return 0;
+}
