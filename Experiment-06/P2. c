@@ -1,0 +1,30 @@
+
+// Name: Khush
+//batch:F2
+
+#include <stdio.h>
+
+int main() {
+    char str[200];
+    int i = 0, count = 0;
+
+    printf("Enter a string: ");
+    gets(str) ;
+
+    // Process until newline or null character
+    while (str[i] != '\0' && str[i] != '\n') {
+        if (str[i] >= 'a' && str[i] <= 'z') {
+            str[i] = str[i] - 32; // Lowercase to uppercase via ASCII
+        } else if (str[i] >= 'A' && str[i] <= 'Z') {
+            str[i] = str[i] + 32; // Uppercase to lowercase via ASCII
+        }
+        count++;
+        i++;
+    }
+    str[i] = '\0';
+
+    printf("Converted string: %s\n", str);
+    printf("Total characters: %d\n", count);
+
+    return 0;
+}
