@@ -1,0 +1,46 @@
+/*
+ Name: Khush
+  Update Item Using Structure
+ */
+
+#include <stdio.h>
+
+struct Item {
+    char name[50];
+    float price;
+    int quantity;
+};
+
+// Receives a copy of the structure, updates values, and returns the updated copy
+struct Item updateItem(struct Item it, float new_price, int new_qty) {
+    it.price = new_price;
+    it.quantity = new_qty;
+    return it;
+}
+
+int main() {
+    struct Item item;
+    float price;
+    int qty;
+
+    printf("Enter item name: ");
+    scanf("%s", item.name);
+    printf("Enter current price: ");
+    scanf("%f", &item.price);
+    printf("Enter current quantity: ");
+    scanf("%d", &item.quantity);
+
+    printf("\nEnter updated price: ");
+    scanf("%f", &price);
+    printf("Enter updated quantity: ");
+    scanf("%d", &qty);
+
+    item = updateItem(item, price, qty);
+
+    printf("\n--- Updated Item Details ---\n");
+    printf("Name    : %s\n", item.name);
+    printf("Price   : %.2f\n", item.price);
+    printf("Quantity: %d\n", item.quantity);
+
+    return 0;
+}
