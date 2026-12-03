@@ -1,0 +1,22 @@
+//checking positive or negative
+//Khush patel
+
+#include <stdio.h>
+
+int main() {
+    int num;
+
+    printf("Enter any number: ");
+    scanf("%d", &num);
+
+    // Using if-else ladder to check sign
+    if (num > 0) {
+        printf("The number is Positive\n");
+    } else if (num < 0) {
+        printf("The number is Negative\n");
+    } else {
+        printf("The number is Zero\n");
+    }
+
+    return 0;
+}
